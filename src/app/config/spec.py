@@ -102,6 +102,7 @@ class DatabaseBackend(str, Enum):
 
 
 class PythonVersion(str, Enum):
+    PY_315 = "3.15"
     PY_312 = "3.12"
     PY_311 = "3.11"
     PY_310 = "3.10"
@@ -347,8 +348,8 @@ class MakefileSpec(BaseModel):
 
 
 class DockerWebSpec(BaseModel):
-    base_image: str = "python:3.12-slim-bookworm"
-    python_version: PythonVersion = PythonVersion.PY_312
+    base_image: str = "python:3.15.2-slim"
+    python_version: PythonVersion = PythonVersion.PY_315
     web_external_port: int = 8001
     web_internal_port: int = 8000
     workers: int = Field(default=4, ge=1, le=32)
@@ -368,7 +369,7 @@ class DockerWebSpec(BaseModel):
 
 
 class DockerNginxSpec(BaseModel):
-    base_image: str = "nginx:1.25.2"
+    base_image: str = "nginx:1.31.9"
     nginx_external_port: int = Field(8000, ge=1, le=65535)
     nginx_internal_port: int = Field(8000, ge=1, le=65535)
     include_compose: bool = True

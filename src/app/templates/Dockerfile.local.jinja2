@@ -2,7 +2,7 @@
 FROM {{ base_image }} AS base
 
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends gcc curl python3-dev libaio1 wget unzip build-essential postgresql libpq-dev \
+RUN apt-get update && apt-get install -y --no-install-recommends gcc curl python3-dev libaio1t64 wget unzip build-essential postgresql libpq-dev \
     uwsgi-plugin-python3 gcc iputils-ping jq git && \
     ln -fs /usr/share/zoneinfo/{{ timezone }} /etc/localtime && \
     dpkg-reconfigure -f noninteractive tzdata && \
