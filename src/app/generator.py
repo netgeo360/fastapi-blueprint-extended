@@ -12,12 +12,10 @@ from jinja2 import Environment, FileSystemLoader
 from loguru import logger
 from pydantic import ValidationError
 
-from app.config.spec import (
-    ProjectSpec,
-    RequirementsSpec,
-    RouterSpec,
-    SchemaCollectionSpec,
-)
+from app.config.spec.project_spec import ProjectSpec
+from app.config.spec.requirements_spec import RequirementsSpec
+from app.config.spec.router_spec import RouterSpec
+from app.config.spec.schema_collection_spec import SchemaCollectionSpec
 from app.utils.error_handlers import GeneratorError, SpecFormatError, SpecNotFoundError
 
 
