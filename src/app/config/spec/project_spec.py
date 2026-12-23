@@ -9,6 +9,7 @@ from app.config.spec.entrypoint_shell_spec import EntrypointShellSpec
 from app.config.spec.makefile_spec import MakefileSpec
 from app.config.spec.nginx_conf_spec import NginxConfSpec
 from app.config.spec.req_cnf_spec import ReqCnfSpec
+from app.config.spec.requirements_spec import RequirementsSpec
 from app.config.spec.router_spec import RouterSpec
 from app.config.spec.schema_spec import SchemaSpec
 
@@ -34,15 +35,13 @@ class ProjectSpec(BaseModel):
 
     routers: list[RouterSpec] = Field(min_length=1)
     schemas: list[SchemaSpec] = Field(min_length=1)
-    docker_web: DockerWebSpec = Field(default_factory=DockerWebSpec)
-    docker_nginx: DockerNginxSpec = Field(default_factory=DockerNginxSpec)
-    req_cnf: ReqCnfSpec = Field(default_factory=ReqCnfSpec)
-    nginx_conf: NginxConfSpec = Field(default_factory=NginxConfSpec)
-    entrypoint_shell: EntrypointShellSpec = Field(
-        alias="entrypoint", default_factory=EntrypointShellSpec
-    )
-
-    makefile: MakefileSpec = Field(default_factory=MakefileSpec)
+    docker_web: DockerWebSpec
+    docker_nginx: DockerNginxSpec
+    req_cnf: ReqCnfSpec
+    nginx_conf: NginxConfSpec
+    entrypoint_shell: EntrypointShellSpec = Field(alias="entrypoint")
+    makefile: MakefileSpec
+    requirements: RequirementsSpec
 
     @model_validator(mode="after")
     def all_response_schemas_exist(self) -> ProjectSpec:

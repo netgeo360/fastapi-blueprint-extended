@@ -6,7 +6,7 @@ from app.config.spec.base import TimeZoneStr
 
 
 class DockerNginxSpec(BaseModel):
-    base_image: str = "nginx:1.31.9"
+    base_image: str
     nginx_external_port: int = Field(8000, ge=1, le=65535)
     nginx_internal_port: int = Field(8000, ge=1, le=65535)
     include_compose: bool = True

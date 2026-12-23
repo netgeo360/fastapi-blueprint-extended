@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-from pydantic import BaseModel
+from typing import Any
 
-from app.config.spec.base import DatabaseBackend
-
-# ── requirements.txt ──────────────────────────────────────────────────────────────────
+from pydantic import BaseModel, Field, model_validator
 
 
 class RequirementsSpec(BaseModel):
@@ -12,27 +10,15 @@ class RequirementsSpec(BaseModel):
     Dedicated model for generating requirements.txt content.
     """
 
-    database: DatabaseBackend = DatabaseBackend.NONE
-    # Version Pins
-    fastapi: str = "0.111.0"
-    uvicorn: str = "0.30.0"
-    pydantic: str = "2.7.1"
-    httpx: str = "0.27.0"
-    gunicorn: str = "23.0.0"
+    versions: dict[str, str] = Field(default_factory=dict)
 
-    # DB & Tools
-    sqlalchemy: str = "2.0.30"
-    asyncpg: str = "0.29.0"
-    alembic: str = "1.13.1"
-    aiosqlite: str = "0.20.0"
-
-    # Testing
-    pytest: str = "8.2.0"
-    pytest_asyncio: str = "0.23.6"
-    pytest_cov: str = "5.0.0"
+    @model_validator(mode="before")
+    @classmethod
+    def wrap_flat_mapping(cls, data: Any) -> Any:
+        """Treats every key in the YAML block as a package."""
+        if isinstance(data, dict) and "versions" not in data:
+            return {"versions": data}
+        return data
 
     def get_context(self) -> dict:
-        """
-        Wraps the fields into a 'versions' key to match the Jinja2 template.
-        """
-        return {"database": self.database.value, "versions": self.model_dump()}
+        return {"versions": self.versions}

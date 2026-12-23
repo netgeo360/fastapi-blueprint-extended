@@ -101,15 +101,21 @@ class Generator:
         template = self.env.get_template("app.py.jinja2")
         return template.render(project_spec)
 
+    # def render_requirements(self, reqs_spec: RequirementsSpec) -> str:
+    #     """
+    #     Renders requirements.txt.jinja2 using only the RequirementsSpec.
+    #     """
+    #     template = self.env.get_template("requirements.txt.jinja2")
+
+    #     return template.render(
+    #         database=reqs_spec.database.value, versions=reqs_spec.model_dump()
+    #     )
     def render_requirements(self, reqs_spec: RequirementsSpec) -> str:
         """
         Renders requirements.txt.jinja2 using only the RequirementsSpec.
         """
         template = self.env.get_template("requirements.txt.jinja2")
-
-        return template.render(
-            database=reqs_spec.database.value, versions=reqs_spec.model_dump()
-        )
+        return template.render(**reqs_spec.get_context())
 
     def render_schemas(self, schemas_spec: SchemaCollectionSpec) -> str:
         """
@@ -266,7 +272,7 @@ class Generator:
         self.created.append(path)
 
     def generate(self, spec: ProjectSpec, output: Path) -> list[Path]:
-        reqs_spec = RequirementsSpec(database=spec.database)
+        reqs_spec = spec.requirements
         schemas_spec = SchemaCollectionSpec(schemas=spec.schemas)
 
         app_dir = output / "app"

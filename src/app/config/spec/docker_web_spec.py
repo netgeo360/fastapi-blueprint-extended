@@ -10,10 +10,10 @@ from app.config.spec.base import PythonVersion, TimeZoneStr
 
 
 class DockerWebSpec(BaseModel):
-    base_image: str = "python:3.15.2-slim"
-    python_version: PythonVersion = PythonVersion.PY_315
-    web_external_port: int = 8001
-    web_internal_port: int = 8000
+    base_image: str
+    python_version: PythonVersion
+    web_external_port: int
+    web_internal_port: int
     workers: int = Field(default=4, ge=1, le=32)
     include_compose: bool = True
     services: list[Literal["postgresql", "redis"]] = []
