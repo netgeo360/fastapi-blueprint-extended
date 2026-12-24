@@ -101,15 +101,6 @@ class Generator:
         template = self.env.get_template("app.py.jinja2")
         return template.render(project_spec)
 
-    # def render_requirements(self, reqs_spec: RequirementsSpec) -> str:
-    #     """
-    #     Renders requirements.txt.jinja2 using only the RequirementsSpec.
-    #     """
-    #     template = self.env.get_template("requirements.txt.jinja2")
-
-    #     return template.render(
-    #         database=reqs_spec.database.value, versions=reqs_spec.model_dump()
-    #     )
     def render_requirements(self, reqs_spec: RequirementsSpec) -> str:
         """
         Renders requirements.txt.jinja2 using only the RequirementsSpec.

@@ -4,6 +4,8 @@ from typing import Any
 
 from pydantic import BaseModel, Field, model_validator
 
+from app.utils.pypi_checker import PyPIRequirementsChecker
+
 
 class RequirementsSpec(BaseModel):
     """
@@ -19,6 +21,10 @@ class RequirementsSpec(BaseModel):
         if isinstance(data, dict) and "versions" not in data:
             return {"versions": data}
         return data
+
+    def validate_on_pypi(self) -> None:
+        """Validates packages from requirements section of given YAML against PyPI"""
+        PyPIRequirementsChecker().check(self.versions)
 
     def get_context(self) -> dict:
         return {"versions": self.versions}
