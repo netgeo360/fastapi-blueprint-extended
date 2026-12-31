@@ -1,3 +1,21 @@
+# [1.5.0-dev.1](https://github.com/netgeo360/fastapi-blueprint-extended/compare/v1.4.0...v1.5.0-dev.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* Fix how specs are read from yaml file. Remove default_factory. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([73637e9](https://github.com/netgeo360/fastapi-blueprint-extended/commit/73637e9e442ad700a5a551ef7fdd5c90bb43129d))
+* Remove duplicated package. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([d354af0](https://github.com/netgeo360/fastapi-blueprint-extended/commit/d354af06f9c4c48443de9269f583382fdbdeae71))
+
+
+### Features
+
+* Enhance pypi packages and docker images version and compatibility. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([f4ad5ac](https://github.com/netgeo360/fastapi-blueprint-extended/commit/f4ad5ac4c9fc0eeee7dfb28dab0114286f023662))
+* Enhance requirements spec with real validation requirments against PyPI. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([048bf89](https://github.com/netgeo360/fastapi-blueprint-extended/commit/048bf898c3fcdd7e228948fa773bdc1e3b19e90a))
+* Enhance security for  Dockerfile. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([9ead9bb](https://github.com/netgeo360/fastapi-blueprint-extended/commit/9ead9bb2fbc92e626f4f2ea41e0935fc0ce17f46))
+* Initial changes for upgrading python version support. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([9243f34](https://github.com/netgeo360/fastapi-blueprint-extended/commit/9243f34cdaf6008d45ca0194a16e41bd149585b6))
+* Minor update on PyPi version and remove unused class. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([9ceaaa8](https://github.com/netgeo360/fastapi-blueprint-extended/commit/9ceaaa8f6c8184060a5c5fb03e666600034117bf))
+* Split spec.py intro corresponding files and add base.py. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([066158b](https://github.com/netgeo360/fastapi-blueprint-extended/commit/066158b7897b7dac3a243c81213366ba6669339e))
+
 # [1.4.0-dev.2](https://github.com/netgeo360/fastapi-blueprint-extended/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-31)
 
 
