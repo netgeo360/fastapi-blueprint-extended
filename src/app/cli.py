@@ -36,8 +36,6 @@ def main() -> None:
 
     generator = Generator(spec_path)
     spec = generator.load_spec()
-    if spec.generate_requirements:
-        spec.requirements.validate_on_pypi()
     generator.custom_logger.info(f"Loaded spec: {spec.name}")
     created = generator.generate(spec, output_path)
 

@@ -157,7 +157,7 @@ class Generator:
             "web_internal_port": web.web_internal_port,
             "workers": web.workers,
             "timezone": web.timezone,
-            "python_version": "python" + web.python_version.value,
+            "python_version": "python" + web.python_version.version,
         }
 
         template = self.env.get_template("Dockerfile.local.jinja2")
@@ -263,6 +263,9 @@ class Generator:
         self.created.append(path)
 
     def generate(self, spec: ProjectSpec, output: Path) -> list[Path]:
+        if spec.generate_docker:
+            spec.docker_nginx.validate_base_image_on_dockerhub()
+            spec.docker_web.validate_base_image_on_dockerhub()
         reqs_spec = spec.requirements
         schemas_spec = SchemaCollectionSpec(schemas=spec.schemas)
 
@@ -298,6 +301,7 @@ class Generator:
             self.write(app_dir / "entrypoint.sh", self.render_entrypoint(spec))
 
         if spec.generate_requirements:
+            spec.requirements.validate_on_pypi()
             self.write(
                 app_dir / "requirements.txt", self.render_requirements(reqs_spec)
             )

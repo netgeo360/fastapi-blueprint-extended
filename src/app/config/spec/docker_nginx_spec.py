@@ -3,6 +3,7 @@ from __future__ import annotations
 from pydantic import BaseModel, Field
 
 from app.config.spec.base import TimeZoneStr
+from app.utils.dockerhub_image_checker import DockerHubImageChecker
 
 
 class DockerNginxSpec(BaseModel):
@@ -14,3 +15,8 @@ class DockerNginxSpec(BaseModel):
     cn_value: str
     ou_value: str = "Company Team"
     timezone: TimeZoneStr
+
+    def validate_base_image_on_dockerhub(self) -> None:
+        """Validates packages from requirements section of given YAML against
+        Dockerhub.com Container Registry"""
+        DockerHubImageChecker().check(self.base_image)

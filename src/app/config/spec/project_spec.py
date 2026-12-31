@@ -2,12 +2,13 @@ from __future__ import annotations
 
 from pydantic import BaseModel, EmailStr, Field, HttpUrl, model_validator
 
-from app.config.spec.base import DatabaseBackend, PythonVersion
+from app.config.spec.base import DatabaseBackend
 from app.config.spec.docker_nginx_spec import DockerNginxSpec
 from app.config.spec.docker_web_spec import DockerWebSpec
 from app.config.spec.entrypoint_shell_spec import EntrypointShellSpec
 from app.config.spec.makefile_spec import MakefileSpec
 from app.config.spec.nginx_conf_spec import NginxConfSpec
+from app.config.spec.python_version_spec import PythonVersionSpec
 from app.config.spec.req_cnf_spec import ReqCnfSpec
 from app.config.spec.requirements_spec import RequirementsSpec
 from app.config.spec.router_spec import RouterSpec
@@ -24,7 +25,7 @@ class ProjectSpec(BaseModel):
     version: str = "0.0.0"
     url: HttpUrl
     email: EmailStr
-    python_version: PythonVersion = PythonVersion.PY_312
+    python_version: PythonVersionSpec
     database: DatabaseBackend = DatabaseBackend.POSTGRESQL
     generate_requirements: bool = True
     generate_tests: bool = True

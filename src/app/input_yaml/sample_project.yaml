@@ -6,7 +6,9 @@ project:
   name: "task-manager"
   description: "A simple task management API"
   version: "0.0.0"
-  python_version: "3.15"
+  python_version:
+    version: "3.15"
+
   database: postgresql
   generate_requirements: true          
   generate_tests: true
@@ -183,8 +185,9 @@ schemas:
         type: datetime
 
 docker_web:
-  base_image: "python:3.13.2-slim"
-  python_version: "3.15"
+  base_image: "python:3.15.2-slim"
+  python_version:
+    version: "3.15"
   timezone: "Europe/Athens"
   web_external_port: 8001
   web_internal_port: 8000           
@@ -194,7 +197,7 @@ docker_web:
     - postgresql
 
 docker_nginx:
-  base_image: "nginx:1.31.70"
+  base_image: "nginx:1.31.7"
   nginx_external_port: 443
   nginx_internal_port: 443
   o_value:  "Company Name"
