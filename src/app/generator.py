@@ -12,12 +12,10 @@ from jinja2 import Environment, FileSystemLoader
 from loguru import logger
 from pydantic import ValidationError
 
-from app.config.spec import (
-    ProjectSpec,
-    RequirementsSpec,
-    RouterSpec,
-    SchemaCollectionSpec,
-)
+from app.config.spec.project_spec import ProjectSpec
+from app.config.spec.requirements_spec import RequirementsSpec
+from app.config.spec.router_spec import RouterSpec
+from app.config.spec.schema_collection_spec import SchemaCollectionSpec
 from app.utils.error_handlers import GeneratorError, SpecFormatError, SpecNotFoundError
 
 
@@ -108,10 +106,7 @@ class Generator:
         Renders requirements.txt.jinja2 using only the RequirementsSpec.
         """
         template = self.env.get_template("requirements.txt.jinja2")
-
-        return template.render(
-            database=reqs_spec.database.value, versions=reqs_spec.model_dump()
-        )
+        return template.render(**reqs_spec.get_context())
 
     def render_schemas(self, schemas_spec: SchemaCollectionSpec) -> str:
         """
@@ -162,7 +157,7 @@ class Generator:
             "web_internal_port": web.web_internal_port,
             "workers": web.workers,
             "timezone": web.timezone,
-            "python_version": "python" + web.python_version.value,
+            "python_version": "python" + web.python_version.version,
         }
 
         template = self.env.get_template("Dockerfile.local.jinja2")
@@ -268,7 +263,10 @@ class Generator:
         self.created.append(path)
 
     def generate(self, spec: ProjectSpec, output: Path) -> list[Path]:
-        reqs_spec = RequirementsSpec(database=spec.database)
+        if spec.generate_docker:
+            spec.docker_nginx.validate_base_image_on_dockerhub()
+            spec.docker_web.validate_base_image_on_dockerhub()
+        reqs_spec = spec.requirements
         schemas_spec = SchemaCollectionSpec(schemas=spec.schemas)
 
         app_dir = output / "app"
@@ -303,6 +301,7 @@ class Generator:
             self.write(app_dir / "entrypoint.sh", self.render_entrypoint(spec))
 
         if spec.generate_requirements:
+            spec.requirements.validate_on_pypi()
             self.write(
                 app_dir / "requirements.txt", self.render_requirements(reqs_spec)
             )

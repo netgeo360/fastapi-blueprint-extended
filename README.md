@@ -6,10 +6,19 @@ Define your API specification in YAML, and `fastapi-blueprint-extended` will gen
 
 We recommend creating a Python virtual environment before working with the project. You can use [virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/stable/install.html) or Python’s built-in [`venv`](https://docs.python.org/3/library/venv.html) module.
 
+```bash
+mkvirtualenv -p "$(command -v python3.15)" fastapi-blueprint
+```
+
+
 After creating and activating the environment, install the project dependencies from the repository root:
 
 ```bash
-pip install -r requirements.txt
+workon fastapi-blueprint
+python -m pip --version
+python -m ensurepip --upgrade
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 ## Usage
