@@ -241,3 +241,4 @@ requirements:
   pytest: "9.2.0"
   pytest_asyncio: "1.5.0"
   pytest-cov: "7.1.0"
+  loguru: "0.8.0"
