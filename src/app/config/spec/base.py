@@ -91,13 +91,6 @@ class DatabaseBackend(str, Enum):
     NONE = "none"
 
 
-class PythonVersion(str, Enum):
-    PY_315 = "3.15"
-    PY_312 = "3.12"
-    PY_311 = "3.11"
-    PY_310 = "3.10"
-
-
 # ── Path / Query params ───────────────────────────────────────────────────────
 
 
