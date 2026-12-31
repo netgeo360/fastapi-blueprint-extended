@@ -23,3 +23,6 @@ generate_force:
 	python -m pip install -e . && fastapi-blueprint-extended --spec src/app/input_yaml/sample_project.yaml --output $(OUTPUT) --force
 generate:
 	python -m pip install -e . && fastapi-blueprint-extended --spec src/app/input_yaml/sample_project.yaml --output $(OUTPUT)
+
+generated_project:
+	cd $(OUTPUT)  && make local

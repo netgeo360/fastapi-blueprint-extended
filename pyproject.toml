@@ -19,7 +19,7 @@ quote-style = "double"
 
 [project]
 name = "fastapi-blueprint-extended"
-version = "0.1.0"
+version = "1.4.0"
 
 [project.scripts]
 fastapi-blueprint-extended = "app.cli:main"
