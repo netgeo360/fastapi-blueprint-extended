@@ -5,6 +5,7 @@
 
 * Fix how specs are read from yaml file. Remove default_factory. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([73637e9](https://github.com/netgeo360/fastapi-blueprint-extended/commit/73637e9e442ad700a5a551ef7fdd5c90bb43129d))
 * Remove duplicated package. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([d354af0](https://github.com/netgeo360/fastapi-blueprint-extended/commit/d354af06f9c4c48443de9269f583382fdbdeae71))
+# [1.4.0](https://github.com/netgeo360/fastapi-blueprint-extended/compare/v1.3.0...v1.4.0) (2026-11-18)
 
 
 ### Features
@@ -15,6 +16,8 @@
 * Initial changes for upgrading python version support. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([9243f34](https://github.com/netgeo360/fastapi-blueprint-extended/commit/9243f34cdaf6008d45ca0194a16e41bd149585b6))
 * Minor update on PyPi version and remove unused class. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([9ceaaa8](https://github.com/netgeo360/fastapi-blueprint-extended/commit/9ceaaa8f6c8184060a5c5fb03e666600034117bf))
 * Split spec.py intro corresponding files and add base.py. [#13](https://github.com/netgeo360/fastapi-blueprint-extended/issues/13) ([066158b](https://github.com/netgeo360/fastapi-blueprint-extended/commit/066158b7897b7dac3a243c81213366ba6669339e))
+* Minor additions  concerning the release workflow. [#4](https://github.com/netgeo360/fastapi-blueprint-extended/issues/4) ([abc8c74](https://github.com/netgeo360/fastapi-blueprint-extended/commit/abc8c74e6266cd633c67bb0d4b0f43b07876f212))
+* Minor changes in releaserc.json and release-and-publish workflow. [#4](https://github.com/netgeo360/fastapi-blueprint-extended/issues/4) ([dadb070](https://github.com/netgeo360/fastapi-blueprint-extended/commit/dadb0707d30639e2a37e3e8cb36751903eddf367))
 
 # [1.4.0-dev.1](https://github.com/netgeo360/fastapi-blueprint-extended/compare/v1.3.0...v1.4.0-dev.1) (2026-11-18)
 
